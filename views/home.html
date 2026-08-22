@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Airbnb Clone
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+    <style>
+
+        .homes-section {
+            padding: 60px 7%;
+        }
+
+        .homes-section h2 {
+            font-size: 38px;
+            margin-bottom: 30px;
+        }
+
+        .home-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(280px, 1fr)
+                );
+
+            gap: 25px;
+        }
+
+        .home-card {
+            background: white;
+
+            border-radius: 22px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0,0,0,0.08);
+
+            transition: 0.2s;
+        }
+
+        .home-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .home-image {
+            height: 210px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 80px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ffdce5,
+                    #ddd6ff
+                );
+        }
+
+        .home-info {
+            padding: 25px;
+        }
+
+        .home-info h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .home-info p {
+            color: #555;
+            margin: 9px 0;
+        }
+
+        .home-info .price {
+            color: #222;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .home-buttons {
+            margin-top: 20px;
+        }
+
+        .no-homes {
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ==========================================
+     NAVBAR
+========================================== -->
+
+<header class="navbar">
+
+    <div class="logo">
+        airbnb
+    </div>
+
+    <nav class="nav-links">
+
+        <span
+            id="userName"
+            class="user-name"
+        ></span>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/bookings">
+            My Bookings
+        </a>
+
+        <a href="/host/dashboard">
+            Host Dashboard
+        </a>
+
+        <a
+            id="loginLink"
+            href="/login"
+        >
+            Login
+        </a>
+
+        <a
+            id="registerLink"
+            href="/register"
+        >
+            Register
+        </a>
+
+        <a
+            id="logoutLink"
+            href="/logout"
+            style="display:none;"
+        >
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+<!-- ==========================================
+     HERO
+========================================== -->
+
+<section class="hero">
+
+    <div class="hero-left">
+
+        <h1>
+
+            Find a place
+
+            <span>
+                you'll love
+            </span>
+
+        </h1>
+
+    </div>
+
+    <div class="hero-middle">
+
+        <p>
+            Discover beautiful homes and
+            unique stays around the world.
+        </p>
+
+    </div>
+
+    <div class="hero-buttons">
+
+        <a
+            href="/login"
+            class="primary-btn"
+        >
+            Get Started
+        </a>
+
+        <a
+            href="/host/add-home"
+            class="secondary-btn"
+        >
+            Become a Host
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     HOMES
+========================================== -->
+
+<section class="homes-section">
+
+    <h2>
+        Explore Homes 🏠
+    </h2>
+
+    <div
+        id="homeGrid"
+        class="home-grid"
+    >
+
+        <p>
+            Loading homes...
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+// ==========================================
+// USER
+// ==========================================
+
+fetch("/api/user")
+
+    .then(response =>
+        response.json()
+    )
+
+    .then(user => {
+
+        const userName =
+            document.getElementById(
+                "userName"
+            );
+
+        const loginLink =
+            document.getElementById(
+                "loginLink"
+            );
+
+        const registerLink =
+            document.getElementById(
+                "registerLink"
+            );
+
+        const logoutLink =
+            document.getElementById(
+                "logoutLink"
+            );
+
+        if (user.loggedIn) {
+
+            userName.textContent =
+                "Hi, " +
+                user.name +
+                " 👋";
+
+            loginLink.style.display =
+                "none";
+
+            registerLink.style.display =
+                "none";
+
+            logoutLink.style.display =
+                "inline-block";
+
+        }
+
+    })
+
+    .catch(error => {
+
+        console.log(
+            "User check error:",
+            error
+        );
+
+    });
+
+
+// ==========================================
+// LOAD HOMES
+// ==========================================
+
+fetch("/homes")
+
+    .then(response =>
+        response.json()
+    )
+
+    .then(homes => {
+
+        const homeGrid =
+            document.getElementById(
+                "homeGrid"
+            );
+
+        if (!homes.length) {
+
+            homeGrid.innerHTML = `
+
+                <div class="no-homes">
+
+                    <h3>
+                        No homes available yet 🏠
+                    </h3>
+
+                    <p>
+                        Hosts haven't added
+                        any homes yet.
+                    </p>
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+        homeGrid.innerHTML = "";
+
+        homes.forEach(home => {
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+            card.className =
+                "home-card";
+
+            card.innerHTML = `
+
+                <div class="home-image">
+                    🏠
+                </div>
+
+                <div class="home-info">
+
+                    <h3>
+                        ${home.homeName}
+                    </h3>
+
+                    <p>
+                        📍 ${home.location}
+                    </p>
+
+                    <p class="price">
+                        ₹${home.price}
+                        / night
+                    </p>
+
+                    <p>
+                        ${home.description}
+                    </p>
+
+                    <div class="home-buttons">
+
+                        <form
+                            action="/book/${home.id}"
+                            method="POST"
+                        >
+
+                            <button
+                                type="submit"
+                                class="primary-btn"
+                            >
+                                Book Now 🏠
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            `;
+
+            homeGrid.appendChild(card);
+
+        });
+
+    })
+
+    .catch(error => {
+
+        console.log(
+            "Home loading error:",
+            error
+        );
+
+        document.getElementById(
+            "homeGrid"
+        ).innerHTML = `
+
+            <div class="no-homes">
+
+                <h3>
+                    Unable to load homes
+                </h3>
+
+                <p>
+                    Please restart the server
+                    and try again.
+                </p>
+
+            </div>
+
+        `;
+
+    });
+
+</script>
+
+</body>
+
+</html>

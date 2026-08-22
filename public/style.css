@@ -1,0 +1,1108 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #fff5f7,
+        #f5f0ff
+    );
+
+    color: #222;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   NAVBAR
+========================================== */
+
+.navbar {
+
+    height: 80px;
+
+    background: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    box-shadow:
+        0 2px 15px rgba(0, 0, 0, 0.06);
+
+    position: relative;
+
+    z-index: 10;
+}
+
+
+.logo {
+
+    font-size: 34px;
+
+    font-weight: 800;
+
+    color: #ff385c;
+
+    letter-spacing: -2px;
+}
+
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+}
+
+
+.nav-links a {
+
+    text-decoration: none;
+
+    color: #333;
+
+    font-weight: 600;
+
+    transition: 0.2s;
+}
+
+
+.nav-links a:hover {
+
+    color: #ff385c;
+}
+
+
+.user-name {
+
+    color: #ff385c;
+
+    font-weight: 700;
+
+    margin-right: 5px;
+}
+
+
+/* ==========================================
+   HERO
+========================================== */
+
+.hero {
+
+    min-height: 550px;
+
+    padding: 90px 6%;
+
+    display: grid;
+
+    grid-template-columns:
+        1.3fr 1fr 0.8fr;
+
+    align-items: center;
+
+    gap: 40px;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            #ffdce5,
+            transparent 45%
+        ),
+
+        radial-gradient(
+            circle at 80% 70%,
+            #ddd6ff,
+            transparent 45%
+        );
+}
+
+
+.hero-left h1 {
+
+    font-size: 70px;
+
+    line-height: 1.05;
+
+    font-weight: 800;
+
+    letter-spacing: -3px;
+}
+
+
+.hero-left h1 span {
+
+    color: #ff385c;
+
+    display: block;
+}
+
+
+.hero-middle p {
+
+    font-size: 22px;
+
+    line-height: 1.5;
+
+    color: #555;
+
+    text-align: center;
+}
+
+
+.hero-buttons {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    align-items: center;
+}
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.primary-btn {
+
+    display: inline-block;
+
+    background: #ff385c;
+
+    color: white !important;
+
+    text-decoration: none;
+
+    border: none;
+
+    padding: 16px 32px;
+
+    border-radius: 35px;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(
+            255,
+            56,
+            92,
+            0.25
+        );
+
+    transition: 0.2s;
+}
+
+
+.primary-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(
+            255,
+            56,
+            92,
+            0.35
+        );
+}
+
+
+.secondary-btn {
+
+    display: inline-block;
+
+    background: white;
+
+    color: #333;
+
+    text-decoration: none;
+
+    padding: 16px 32px;
+
+    border-radius: 35px;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    border: 1px solid #ddd;
+
+    transition: 0.2s;
+}
+
+
+.secondary-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(
+            0,
+            0,
+            0,
+            0.1
+        );
+}
+
+
+.full-btn {
+
+    width: 100%;
+
+    margin-top: 15px;
+}
+
+
+/* ==========================================
+   LOGIN / REGISTER
+========================================== */
+
+.auth-section {
+
+    min-height: calc(100vh - 80px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 50px 20px;
+}
+
+
+.auth-card {
+
+    width: 440px;
+
+    background: white;
+
+    padding: 45px;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0, 0, 0, 0.1);
+}
+
+
+.auth-card h1 {
+
+    font-size: 36px;
+
+    margin-bottom: 12px;
+
+    text-align: center;
+}
+
+
+.auth-card > p {
+
+    color: #666;
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+
+.auth-card label {
+
+    display: block;
+
+    font-weight: 700;
+
+    margin-top: 18px;
+
+    margin-bottom: 8px;
+}
+
+
+.auth-card input {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    outline: none;
+}
+
+
+.auth-card input:focus {
+
+    border-color: #ff385c;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(255, 56, 92, 0.1);
+}
+
+
+.bottom-text {
+
+    margin-top: 25px !important;
+
+    margin-bottom: 0 !important;
+}
+
+
+.bottom-text a {
+
+    color: #ff385c;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   MESSAGE PAGE
+========================================== */
+
+.message-page {
+
+    min-height: calc(100vh - 80px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 40px;
+}
+
+
+.message-page h1 {
+
+    font-size: 55px;
+
+    margin-bottom: 20px;
+}
+
+
+.message-page p {
+
+    color: #666;
+
+    font-size: 20px;
+
+    margin-bottom: 30px;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 900px) {
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+        text-align: center;
+
+        padding: 60px 30px;
+    }
+
+
+    .hero-left h1 {
+
+        font-size: 55px;
+    }
+
+
+    .hero-buttons {
+
+        flex-direction: row;
+
+        justify-content: center;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .navbar {
+
+        padding: 0 20px;
+
+        height: auto;
+
+        min-height: 80px;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        padding-top: 15px;
+
+        padding-bottom: 15px;
+    }
+
+
+    .nav-links {
+
+        gap: 15px;
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+    }
+
+
+    .hero-left h1 {
+
+        font-size: 45px;
+    }
+
+
+    .auth-card {
+
+        width: 100%;
+
+        padding: 30px;
+    }
+
+}
+
+/* ==========================================
+   HOMES SECTION
+========================================== */
+
+.homes-section {
+    padding: 70px 6%;
+    background: #ffffff;
+}
+
+.homes-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.homes-header h2 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.homes-header p {
+    color: #666;
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   HOMES GRID
+========================================== */
+
+.homes-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 30px;
+
+    max-width: 1400px;
+
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   HOME CARD
+========================================== */
+
+.home-card {
+    background: white;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    border: 1px solid #eeeeee;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.08);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+
+    cursor: pointer;
+}
+
+
+.home-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 20px 45px
+        rgba(0, 0, 0, 0.14);
+}
+
+
+/* ==========================================
+   HOME IMAGE
+========================================== */
+
+.home-card-image {
+    height: 220px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 75px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffdce5,
+            #e7ddff
+        );
+}
+
+
+/* ==========================================
+   HOME CONTENT
+========================================== */
+
+.home-card-content {
+    padding: 25px;
+}
+
+
+.home-card-content h3 {
+    font-size: 24px;
+
+    margin-bottom: 10px;
+
+    color: #222;
+}
+
+
+.home-location {
+    color: #666;
+
+    font-size: 15px;
+
+    margin-bottom: 12px;
+}
+
+
+.home-description {
+    color: #777;
+
+    line-height: 1.5;
+
+    min-height: 45px;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   CARD BOTTOM
+========================================== */
+
+.home-card-bottom {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #eeeeee;
+}
+
+
+.home-card-bottom strong {
+    font-size: 21px;
+
+    color: #222;
+}
+
+
+.home-card-bottom small {
+    font-size: 13px;
+
+    font-weight: 400;
+
+    color: #777;
+}
+
+
+.home-card-bottom .primary-btn {
+    padding: 11px 20px;
+
+    font-size: 14px;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   EMPTY HOMES
+========================================== */
+
+.homes-grid .empty-dashboard {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 70px 30px;
+
+    background: white;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 10px 35px
+        rgba(0, 0, 0, 0.08);
+}
+
+
+.empty-dashboard h2,
+.empty-dashboard h3 {
+    margin-bottom: 12px;
+}
+
+
+.empty-dashboard p {
+    color: #666;
+
+    margin-bottom: 20px;
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
+
+.dashboard {
+    padding: 60px 6%;
+
+    max-width: 1400px;
+
+    margin: auto;
+}
+
+
+.dashboard-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 40px;
+}
+
+
+.dashboard-header h1 {
+    font-size: 40px;
+
+    margin-bottom: 8px;
+}
+
+
+.dashboard-header p {
+    color: #666;
+}
+
+
+/* ==========================================
+   STATS
+========================================== */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+
+    margin-bottom: 50px;
+}
+
+
+.stat-card {
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.07);
+
+    text-align: center;
+}
+
+
+.stat-card h2 {
+    font-size: 35px;
+
+    color: #ff385c;
+
+    margin-bottom: 5px;
+}
+
+
+.stat-card p {
+    color: #666;
+}
+
+
+/* ==========================================
+   DASHBOARD SECTION
+========================================== */
+
+.dashboard-section {
+    margin-top: 30px;
+}
+
+
+.dashboard-section > h2 {
+    font-size: 30px;
+
+    margin-bottom: 25px;
+}
+
+
+.host-homes-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+.host-home-card {
+    background: white;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.08);
+
+    transition: 0.25s;
+}
+
+
+.host-home-card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 40px
+        rgba(0, 0, 0, 0.13);
+}
+
+
+.host-home-image {
+    height: 180px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 65px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ffdce5,
+            #e7ddff
+        );
+}
+
+
+.host-home-info {
+    padding: 22px;
+}
+
+
+.host-home-info h2 {
+    margin-bottom: 10px;
+}
+
+
+.host-home-info p {
+    color: #666;
+
+    margin: 8px 0;
+
+    line-height: 1.4;
+}
+
+
+.host-actions {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 20px;
+
+    align-items: center;
+}
+
+
+.host-actions form {
+    margin: 0;
+}
+
+
+.delete-btn {
+    border: none;
+
+    background: #ffe5e9;
+
+    color: #d62845;
+
+    padding: 12px 18px;
+
+    border-radius: 25px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+
+.delete-btn:hover {
+    background: #ffd0d8;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   FORM CONTAINER
+========================================== */
+
+.form-container {
+    width: 600px;
+
+    max-width: 90%;
+
+    margin: 60px auto;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 45px
+        rgba(0, 0, 0, 0.1);
+}
+
+
+.form-container h1 {
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+    display: block;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    outline: none;
+}
+
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #ff385c;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(255, 56, 92, 0.1);
+}
+
+
+.form-container textarea {
+    resize: vertical;
+}
+
+
+/* ==========================================
+   USER NAME
+========================================== */
+
+.user-name {
+    color: #ff385c;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1000px) {
+
+    .homes-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .host-homes-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .homes-section {
+        padding: 50px 20px;
+    }
+
+
+    .homes-header h2 {
+        font-size: 32px;
+    }
+
+
+    .homes-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .host-homes-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .dashboard {
+        padding: 40px 20px;
+    }
+
+
+    .dashboard-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    .dashboard-header h1 {
+        font-size: 32px;
+    }
+
+
+    .form-container {
+        padding: 25px;
+
+        margin: 30px auto;
+    }
+
+
+    .home-card-bottom {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+
+    .home-card-bottom .primary-btn {
+        text-align: center;
+    }
+
+}

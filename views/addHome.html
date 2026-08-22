@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Home - Airbnb</title>
+
+    <link rel="stylesheet"
+          href="/style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            airbnb
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/register">
+                Register
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- FORM -->
+
+    <div class="form-container">
+
+        <h1>
+            Add Your Home 🏠
+        </h1>
+
+
+        <form action="/host/add-home"
+              method="POST">
+
+
+            <div class="form-group">
+
+                <label>
+                    Home Name
+                </label>
+
+                <input
+                    type="text"
+                    name="homeName"
+                    placeholder="Luxury Villa"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Goa, India"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Price Per Night
+                </label>
+
+                <input
+                    type="number"
+                    name="price"
+                    placeholder="5000"
+                    required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Description
+                </label>
+
+                <input
+                    type="text"
+                    name="description"
+                    placeholder="Beautiful home near beach"
+                    required>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn btn-primary">
+
+                Add Home
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+</body>
+
+</html>
